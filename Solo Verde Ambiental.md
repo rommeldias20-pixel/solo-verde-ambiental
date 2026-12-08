@@ -1,252 +1,164 @@
-[Hidrossemeadura](#hidrossemeadura) [Como trabalhamos](#processo) [Portfólio](#portfolio) [Sobre](#sobre) [Dúvidas](#faq) [Solicitar orçamento](#contato)
+Hidrossemeadura em Minas Gerais
 
-Hidrossemeadura · Belo Horizonte — MG
+# Pare de perder terreno a cada chuva.
 
-# Transformar solo em vida.
+Lançamos um jato de sementes, adubo e fibra sobre a terra exposta. A mistura gruda no barranco, protege o solo desde a aplicação e vira grama.
 
-Hidrossemeadura, revegetação e controle de erosão para taludes, rodovias, mineração e grandes obras em Minas Gerais e em todo o Brasil.
+Pedir orçamento no WhatsApp
 
-[Solicitar orçamento](#contato) [Falar no WhatsApp](https://wa.me/5531975005106)
+Mande uma foto da área e a cidade. É o que basta para começar.
 
-Agende uma visita técnica: avaliamos solo, inclinação e drenagem antes de propor a solução.
+A chuva leva a terra
 
-Dia **0**
+O jato cobre o barranco
 
-Aplicação
+A grama nasce
 
+Chove, e a terra fica
 
-Taludes rodoviáriosMineraçãoBarragensLoteamentosUsinas solaresÁreas industriaisPRADTerraplenagem
+## Terra exposta não espera o fim da obra.
 
-A técnica
+Cada chuva abre mais o barranco. E quanto mais você adia, mais terra tem para repor.
 
-## O que é hidrossemeadura
+Quero proteger meu terreno
 
-Uma das formas mais rápidas e eficientes de devolver cobertura vegetal a grandes áreas — inclusive onde não é possível plantar à mão.
+-
 
-É uma técnica de revegetação em que uma mistura de água, sementes, fibras, nutrientes e fixadores é lançada sob pressão sobre o solo exposto.
+### O barranco cede.
 
-A camada adere ao terreno, protege as sementes, guarda a umidade junto delas e acelera a germinação. O resultado é uma cobertura vegetal contínua, que segura o solo, reduz o escoamento da chuva e controla a erosão — em taludes, cortes e aterros, áreas mineradas e qualquer terreno que precise voltar a ser vivo.
+A água abre um risco na terra. O risco vira vala. A vala derruba o que estava em cima.
 
-### Sementes
+-
 
-Gramíneas e leguminosas escolhidas para o clima, o solo e a finalidade de cada área.
+### A lama desce.
 
-### Fibra
+Ela entope a drenagem, suja a pista e para na rua, no lago ou no terreno do vizinho.
 
-Mulch de celulose que cobre o solo, protege as sementes do sol e do impacto da chuva.
+-
 
-### Hidrorretentor
+### Você paga duas vezes.
 
-Polímero que absorve e guarda água junto à semente, reduzindo a necessidade de irrigação.
+A máquina volta para refazer o corte e o aterro que já estavam prontos.
 
-### Nutrientes
+## Hidrossemeadura é plantar grama com jato.
 
-Fertilizantes e corretivos dosados a partir da análise do solo da obra.
+Em vez de colocar placa por placa, misturamos tudo o que a grama precisa em um tanque com água e lançamos sob pressão no terreno. Cobre área grande rápido e chega onde ninguém consegue plantar à mão.
 
-### Fixador
+### O que vai no jato
 
-Adesivo biodegradável que mantém a mistura no lugar, mesmo em encostas inclinadas.
+- Sementes: Escolhidas para o clima e o solo da sua área. São elas que viram a cobertura verde.
 
-Antes e depois
+- Fibra: Forma um cobertor sobre a terra e protege a semente do sol e do impacto da chuva.
 
-## Do solo exposto ao talude coberto
+- Adubo: Dosado pela análise do solo, para a grama pegar até em terra fraca.
 
-Arraste o controle para comparar. À esquerda, o talude com o solo exposto e marcado pela erosão; à direita, a mesma encosta logo após a hidrossemeadura, coberta pela camada protetora onde as sementes vão germinar.
+- Gel que guarda água: Segura a umidade junto da semente e reduz a necessidade de irrigar.
 
-AntesDurante Comparar antes e depois
+- Cola biodegradável: Mantém tudo no lugar, mesmo em barranco inclinado.
 
-Obra real, fotografada do mesmo ponto antes e logo após a aplicação.[Ver portfólio →](#portfolio)
+### Por que não plantar em placas?
 
-Como trabalhamos
+| Grama em placa | Hidrossemeadura
 
-## Do diagnóstico à vida no terreno
+Aplicação | Peça por peça, à mão | Lançada sob pressão
 
-Cada área é tratada como um projeto de engenharia: entendemos o solo antes de escolher a semente.
+Barranco íngreme | Difícil de subir e fixar | Alcança, e a cola segura
 
-01
+Área grande | Muita gente e muito frete | Grandes trechos de uma vez
 
-### Diagnóstico
+Acabamento | Emendas entre as placas | Cobertura uniforme
 
-Visita técnica, análise do solo, inclinação, drenagem e acesso de máquinas.
+## O mesmo barranco, antes e logo depois do jato.
 
-02
+Arraste para comparar. O verde que você vê à direita é a camada protetora recém-aplicada. É dela que a grama nasce.
 
-### Formulação
+AntesRecém-aplicado
+Comparar antes e depois da aplicação
 
-Mistura de sementes, fibras e insumos definida para as condições de cada área.
+Obra nossa em Igarapé, MG. Fotos tiradas do mesmo ponto.
 
-03
+## Você manda a foto. O resto é com a gente.
 
-### Aplicação
+Da primeira conversa até a entrega, uma equipe só cuida da sua área.
 
-Jato mecanizado com cobertura uniforme, inclusive em taludes íngremes.
+-
 
-04
+### Você chama
 
-### Germinação
+Envie foto, cidade e tamanho aproximado pelo WhatsApp ou pelo formulário.
 
-Acompanhamento da emergência e ressemeadura pontual de falhas.
+-
 
-05
+### A gente visita
 
-### Recuperação
+Avaliamos solo, inclinação, drenagem e acesso. Daí sai a mistura certa e a proposta.
 
-Entrega com relatório técnico, registro fotográfico e ART do responsável.
+-
 
-Vantagens
+### O jato cobre
 
-## Por que hidrossemeadura
+Nossa equipe aplica a mistura por igual, inclusive nos trechos mais íngremes.
 
-- Rapidez para cobrir grandes áreas
-- Alcança taludes íngremes e de difícil acesso
-- Germinação e cobertura uniformes
-- Proteção contra erosão desde a aplicação
-- Menor necessidade de irrigação
-- Insumos biodegradáveis
-- Documentação técnica para o licenciamento ambiental
+-
 
-Aplicações
+### A grama fecha
 
-## Onde atuamos
+Acompanhamos a germinação, corrigimos as falhas e entregamos relatório com fotos e ART.
 
-Rodovias e ferrovias
+Mandar a foto da minha área
 
-Mineração
+## Não acredite no desenho. Veja a obra.
 
-Barragens e diques
+Duas áreas nossas em Minas, com foto, tamanho e etapa de cada uma. Toque para abrir a galeria.
 
-Loteamentos
+## Tem terra exposta? A gente cobre.
 
-Usinas solares
+- Barrancos e taludes
+- Rodovias e ferrovias
+- Loteamentos
+- Margens de lagos
+- Mineração
+- Barragens e diques
+- Usinas solares
+- Áreas industriais
+- Áreas degradadas (PRAD)
 
-Áreas industriais
+- Equipe e frota próprias: Quem visita a sua área é a mesma empresa que aplica.
 
-Áreas degradadas (PRAD)
+- Papel em ordem: Relatório técnico, registro fotográfico e ART para o licenciamento ambiental.
 
-Cortes e aterros
+- Vamos até a obra: Base em Belo Horizonte, atendimento em toda Minas e em outros estados.
 
-Portfólio
+## O que todo mundo pergunta antes de fechar
 
-## Obras que voltaram a ser verdes
+### Quanto custa?
 
-Espaço reservado para as fotos das obras. Cada cartão abre os detalhes do projeto: cliente, local, área tratada e técnica aplicada.
+Depende do tamanho da área, da inclinação, do solo e do acesso para a equipe. Mande uma foto, a cidade e a metragem aproximada, e retornamos com os próximos passos para a sua proposta.
 
-Sobre a Solo Verde
+### Em quanto tempo a grama nasce?
 
-## Engenharia ambiental com raízes em Minas.
+Com umidade adequada, os primeiros brotos costumam aparecer nas primeiras semanas. Fechar a cobertura completa depende da época do ano, do solo, da inclinação e das sementes usadas.
 
-A Solo Verde Ambiental é especializada em hidrossemeadura, revegetação, controle de erosão e recuperação de áreas degradadas. De Belo Horizonte, atendemos obras em todo o estado de Minas Gerais e em outras regiões do país, com equipe técnica e frota própria.
+### E se chover logo depois?
 
-Nosso trabalho une precisão de engenharia e conhecimento do solo para entregar o que importa no fim da obra: terreno estável, coberto e vivo.
+A fibra e a cola existem para isso: protegem a semente do impacto da chuva e mantêm a mistura presa ao terreno. A época e a previsão do tempo entram no planejamento da aplicação.
 
-Base em Belo Horizonte — MG
+### Funciona em barranco muito inclinado?
 
-O símbolo · três braços, um ciclo
+Sim. O fixador mantém a mistura aderida ao terreno. Nos casos mais críticos, combinamos a aplicação com biomantas, telas ou drenagem superficial.
 
-01
+### Vou precisar irrigar?
 
-**Solo**A base que sustenta: diagnóstico e preparo.
+O gel e a fibra reduzem bastante a necessidade de água. Em época de seca, indicamos irrigação de apoio até a grama se firmar.
 
-02
+### Serve para o órgão ambiental?
 
-**Água + sementes**O jato que distribui vida de forma uniforme.
+Sim. Entregamos relatório técnico com registro fotográfico e ART do responsável, para uso em licenciamento e em Planos de Recuperação de Áreas Degradadas (PRAD).
 
-03
+## A próxima chuva vem. Cubra seu terreno antes.
 
-**Vegetação**A cobertura que protege e encerra o ciclo.
+Conte o que você tem aí e nossa equipe técnica retorna com os próximos passos. Se preferir, mande a foto direto no WhatsApp.
 
-Dúvidas frequentes
-
-## Perguntas sobre hidrossemeadura
-
-Não encontrou sua resposta? Fale com a nossa equipe técnica.
-
-Quanto tempo leva para a grama nascer?
-
-Com umidade adequada, os primeiros brotos costumam aparecer nas primeiras semanas. O tempo até a cobertura completa depende da época do ano, do solo, da inclinação e da mistura de sementes.
-
-A hidrossemeadura funciona em taludes muito inclinados?
-
-Sim. O fixador mantém a mistura aderida ao terreno. Em encostas mais críticas, combinamos a aplicação com biomantas, telas ou drenagem superficial.
-
-É preciso irrigar depois da aplicação?
-
-O hidrorretentor e a fibra reduzem bastante a necessidade de água. Em períodos de estiagem, indicamos irrigação de apoio até o estabelecimento da vegetação.
-
-Vocês entregam documentação para o órgão ambiental?
-
-Sim. Entregamos relatório técnico com registro fotográfico e ART do responsável técnico, para uso em licenciamento e em Planos de Recuperação de Áreas Degradadas (PRAD).
-
-Atendem fora de Belo Horizonte?
-
-Sim. Atendemos todo o estado de Minas Gerais e obras em outros estados, mediante avaliação técnica e logística.
-
-Contato
-
-## Tem uma área para recuperar?
-
-Conte sobre a obra e a nossa equipe técnica retorna com os próximos passos e a proposta.
-
-WhatsApp**(31) 9 7500-5106**
-
-[Abrir](https://wa.me/5531975005106)
-
-Telefone**(31) 9 7500-5106**
-
-E-mail**contato@soloverdeambiental.com.br**
-
-Endereço**\[Endereço\] · Belo Horizonte — MG**
-
-Nome Empresa Telefone / WhatsApp E-mail Tipo de obra Área estimada (m²) Cidade da obra Conte sobre a área
-
-Ao continuar, montamos a mensagem com estes dados para você enviar pelo WhatsApp.
-
-Mensagem pronta.[Enviar pelo WhatsApp](#)
-
-## Solo tratado vira *vida*.
-
-[Solicitar orçamento](#contato)[WhatsApp](https://wa.me/5531975005106)
-
-Hidrossemeadura, revegetação, controle de erosão e recuperação de áreas degradadas.
-
-#### Serviços
-
-[Hidrossemeadura](#hidrossemeadura)[Revegetação](#processo)[Controle de erosão](#processo)[PRAD](#processo)
-
-#### Empresa
-
-[Sobre](#sobre)[Portfólio](#portfolio)[Dúvidas](#faq)[Contato](#contato)
-
-#### Contato
-
-(31) 9 7500-5106
+(31) 97500-5106
 
 contato@soloverdeambiental.com.br
-
-Belo Horizonte — MG
-
-© 2026 Solo Verde Ambiental · CNPJ \[00.000.000/0001-00\]Transformar solo em vida.
-
-Projeto
-
-### Obra
-
-Cliente
-
-\[Nome do cliente\]
-
-Local
-
-\[Município — MG\]
-
-Área
-
-\[00.000 m²\]
-
-Técnica
-
-Hidrossemeadura
-
-Espaço para descrição do projeto e galeria de fotos da obra (antes, durante e depois).
-
-[Quero um projeto assim](#contato)

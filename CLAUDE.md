@@ -8,7 +8,8 @@ Site institucional da Solo Verde Ambiental (hidrossemeadura, revegetação e con
 - GitHub Pages foi abandonado; não reativar.
 
 ## Estrutura
-- `index.html` — o site inteiro em um único arquivo, sem build.
+- `index.html` — o site inteiro em um único arquivo, sem build. A hero é uma animação em canvas (função `hero()`: chuva, jato, grama crescendo), não usar vídeo no lugar (pesava 13 MB).
+- Tom dos textos: vendedor, direto, linguagem simples para quem não conhece hidrossemeadura. Foco no problema e no resultado do cliente, não na marca. Sem travessões e sem números, prazos, garantias ou depoimentos inventados.
 - `Solo Verde Ambiental.md` — conteúdo do site em texto.
 - `obras/` — fotos do portfólio (diário de obra de Iapu e Igarapé).
 - `proposta.html` — versão antiga da proposta comercial; a versão em uso fica no app (`../solo-verde-app`).
@@ -22,7 +23,7 @@ Site institucional da Solo Verde Ambiental (hidrossemeadura, revegetação e con
 ## Regras
 - Preços e dados de clientes nunca vão para o repositório.
 - Domínio e e-mail ficam na Hostinger: nunca alterar registros MX, SPF, DMARC ou DKIM.
-- Imagens novas: comprimir antes de colocar no site.
+- Imagens novas: comprimir em WebP antes de colocar no site.
 
 ## Testar
 Preview `site` em `.claude/launch.json` (python3 -m http.server 8765). Conferir também em largura de celular.
