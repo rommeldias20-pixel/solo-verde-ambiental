@@ -339,16 +339,16 @@ footer{background:var(--mata);color:var(--orvalho);padding-block:56px calc(40px 
       </div>
       <p class="note">Mande foto, cidade e tamanho da área para receber sua proposta.</p>
     </div>
-    <div class="scene" id="scene" role="img" aria-label="Animação: a chuva leva a terra de um barranco, um operador aplica o jato de hidrossemeadura, a grama nasce e cobre o terreno."><canvas id="heroCanvas"></canvas></div>
+    <div class="scene" id="scene" role="img" aria-label="Animação: um terreno plano de terra pelada recebe o jato de hidrossemeadura, a grama nasce e vira um gramado uniforme."><canvas id="heroCanvas"></canvas></div>
   </section>
 
   <div class="film">
     <div class="wrap film-row">
       <div class="film-steps" id="filmSteps" role="group" aria-label="Etapas da animação">
-        <button type="button" data-t="0"><i></i><span>A chuva leva a terra</span></button>
-        <button type="button" data-t="1"><i></i><span>O jato cobre o barranco</span></button>
+        <button type="button" data-t="0"><i></i><span>Terra pelada</span></button>
+        <button type="button" data-t="1"><i></i><span>O jato cobre o terreno</span></button>
         <button type="button" data-t="2"><i></i><span>A grama nasce</span></button>
-        <button type="button" data-t="3"><i></i><span>Chove, e a terra fica</span></button>
+        <button type="button" data-t="3"><i></i><span>Gramado sem emendas</span></button>
       </div>
       <button type="button" class="film-pause" id="filmPause" aria-label="Pausar animação"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path id="filmIcon" d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
@@ -541,57 +541,51 @@ footer{background:var(--mata);color:var(--orvalho);padding-block:56px calc(40px 
     const CUTS = [0, 3.4, 9, 14.6, 19], END = 19, FADE = .9;
     const cl = (v,a=0,b=1) => Math.max(a, Math.min(b, v)), mix = (a,b,k) => a + (b-a)*k, sm = k => k*k*(3-2*k);
     const logo = [...document.querySelectorAll('#sv-icon path')].map((p,i)=>({p:new Path2D(p.getAttribute('d')), c:i?'#9AB06A':'#2B443B'}));
-    let W, H, dpr, S, L = {}, rows = [], rills = [], rain = [], mask, tmp, stamped = 0, t = 0, last = 0, playing = !reduce, visible = true, raf = 0;
+    let W, H, dpr, S, L = {}, rows = [], dust = [], mask, tmp, stamped = 0, t = 0, last = 0, playing = !reduce, visible = true, raf = 0;
 
     const layer = () => { const c = document.createElement('canvas'); c.width = W*dpr; c.height = H*dpr; const x = c.getContext('2d'); x.scale(dpr,dpr); return [c,x]; };
 
-    // relevo: o barranco sobe do pé (x0) até a crista
-    const crest = x => {
-      const k = cl((x-S.x0)/(S.xp-S.x0));
-      return S.gy - (S.gy-S.top)*(sm(k)*.86 + Math.pow(cl((x-S.xp)/(W-S.xp)),1.7)*.14) + Math.sin(x/S.u*.9)*S.u*.04*k;
-    };
-    function face(x){ x.beginPath(); x.moveTo(S.x0, S.gy); for (let i=0;i<=60;i++){ const px = mix(S.x0, W, i/60); x.lineTo(px, crest(px)); } x.lineTo(W+2, S.gy); x.closePath(); }
+    // terreno plano em perspectiva: v = 0 no fundo do lote, v = 1 na frente
+    const rowY = v => S.yF + (S.yN-S.yF)*Math.pow(v,1.55);
+    const xl = y => mix(S.xF, S.xN, cl((y-S.yF)/(S.yN-S.yF)));
+    function face(x){ x.beginPath(); x.moveTo(S.xF, S.yF); x.lineTo(W+4, S.yF); x.lineTo(W+4, H+4); x.lineTo(xl(H+4), H+4); x.closePath(); }
 
-    // caminho do jato: sobe e desce avançando pelo barranco
+    // caminho do jato: vai e volta do fundo para a frente, avançando pelo terreno
     const PASS = 6;
-    const aim = p => { const x = mix(S.x0+S.u*.15, W, p), v = .5 - .5*Math.cos(p*PASS*6.283); return [x, mix(crest(x), S.gy, .04 + v*.92)]; };
+    const aim = p => { const v = .5 - .5*Math.cos(p*PASS*6.283), y = rowY(.02 + v*.9), x = mix(xl(y)+S.u*.12, W, p); return [x, y, v]; };
 
     function setup(){
       const r = cv.getBoundingClientRect(); if (!r.width) return;
       dpr = Math.min(r.width < 700 ? 2 : 1.6, window.devicePixelRatio || 1);
       W = Math.round(r.width); H = Math.round(r.height); cv.width = W*dpr; cv.height = H*dpr;
       const wide = W > 900;
-      S = wide ? {wide, gy:H-62, x0:W*.5, xp:W*.76, top:H*.2, ox:W*.475, man:cl(H*.2,125,165)} : {wide, gy:H*.86, x0:W*.3, xp:W*.66, top:H*.12, ox:W*.25, man:cl(H*.31,96,170)};
-      S.u = S.man; S.mw = W - S.x0;
-      const R = rng(21);
-      // sulcos
-      rills = []; const nr = Math.round(cl(S.mw/46, 7, 15));
-      for (let i=0;i<nr;i++){ const x = mix(S.x0+S.u*.5, W-8, (i+.2+R()*.6)/nr), c = crest(x), y0 = mix(c, S.gy, .06+R()*.22), pts = []; const ph = R()*6; for (let k=0;k<=14;k++){ pts.push([x - k*S.u*.012 + Math.sin(k*.8+ph)*S.u*.035, mix(y0, S.gy+3, k/14)]); } rills.push({pts, w:S.u*(.02+R()*.035)}); }
-      // solo exposto
+      S = wide ? {wide, hz:H*.6, gy:H-40, xF:W*.6, xN:W*.47, ox:W*.44, man:cl(H*.2,125,165)} : {wide, hz:H*.36, gy:H*.86, xF:W*.5, xN:W*.31, ox:W*.24, man:cl(H*.31,96,170)};
+      S.yF = S.hz + (wide ? 14 : 8); S.yN = H + 6; S.u = S.man; S.mw = W - S.xN;
+      const R = rng(21), VP = [W*1.25, S.hz - H*.1];
+      // terra pelada, com marcas de rastelo apontando para o fundo
       let x; [L.soil, x] = layer();
-      const g = x.createLinearGradient(0,S.top,0,S.gy); g.addColorStop(0,'#C9774C'); g.addColorStop(.6,'#B5623C'); g.addColorStop(1,'#99502F');
+      const g = x.createLinearGradient(0,S.yF,0,H); g.addColorStop(0,'#C99070'); g.addColorStop(1,'#A35A35');
       x.save(); face(x); x.fillStyle = g; x.fill(); x.clip();
-      for (let i=0;i<S.mw*3.2;i++){ const px = mix(S.x0,W,R()), py = mix(crest(px),S.gy,R()); x.fillStyle = R()<.5 ? 'rgba(92,42,22,.18)' : 'rgba(236,172,126,.2)'; x.fillRect(px,py,1+R()*S.u*.016,1+R()*S.u*.028); }
-      x.lineCap = 'round'; x.lineJoin = 'round';
-const gully = (rl,dx,f,c) => { const w = k => rl.w*(.15+k/7)*f; x.fillStyle = c; x.beginPath(); rl.pts.forEach((q,k)=>k?x.lineTo(q[0]-w(k)/2+dx*w(k),q[1]):x.moveTo(q[0]+dx*w(k),q[1])); for (let k=14;k>0;k--) x.lineTo(rl.pts[k][0]+w(k)/2+dx*w(k),rl.pts[k][1]); x.closePath(); x.fill(); };
-      rills.forEach(rl=>{ gully(rl,.45,1,'rgba(240,180,135,.35)'); gully(rl,0,1,'rgba(88,40,21,.72)'); });
+      x.strokeStyle = 'rgba(92,42,22,.2)'; x.lineWidth = 1.4;
+      for (let i=0;i<26;i++){ const bx = mix(xl(H)-W*.3, W*1.05, i/25); x.beginPath(); x.moveTo(bx, H+4); x.lineTo(mix(bx,VP[0],.92), mix(H+4,VP[1],.92)); x.stroke(); }
+      for (let i=0;i<S.mw*3;i++){ const v = R(), py = rowY(v), px = mix(xl(py), W, R()), z = mix(.35,1.3,v); x.fillStyle = R()<.5 ? 'rgba(92,42,22,.2)' : 'rgba(236,180,140,.22)'; x.fillRect(px,py,(1+R()*S.u*.03)*z,(1+R()*S.u*.012)*z); }
       x.restore();
       // camada recém-aplicada (fibra verde)
-      [L.mulch, x] = layer(); x.save(); face(x); const m = x.createLinearGradient(0,S.top,0,S.gy); m.addColorStop(0,'#6FA38A'); m.addColorStop(1,'#457663'); x.fillStyle = m; x.fill(); x.clip();
-      for (let i=0;i<S.mw*5;i++){ const px = mix(S.x0,W,R()), py = mix(crest(px),S.gy,R()), a = R()*3; x.strokeStyle = R()<.5 ? 'rgba(198,230,208,.28)' : 'rgba(30,62,50,.26)'; x.lineWidth = 1.2; x.beginPath(); x.moveTo(px,py); x.lineTo(px+Math.cos(a)*5,py+Math.sin(a)*3); x.stroke(); }
+      [L.mulch, x] = layer(); x.save(); face(x); const m = x.createLinearGradient(0,S.yF,0,H); m.addColorStop(0,'#7DAE95'); m.addColorStop(1,'#467866'); x.fillStyle = m; x.fill(); x.clip();
+      for (let i=0;i<S.mw*5;i++){ const v = R(), py = rowY(v), px = mix(xl(py),W,R()), a = R()*3, z = mix(.4,1.4,v); x.strokeStyle = R()<.5 ? 'rgba(198,230,208,.28)' : 'rgba(30,62,50,.26)'; x.lineWidth = 1.2*z; x.beginPath(); x.moveTo(px,py); x.lineTo(px+Math.cos(a)*5*z,py+Math.sin(a)*2*z); x.stroke(); }
       x.restore();
       // tapete de grama por baixo das folhas
-      [L.turf, x] = layer(); x.save(); face(x); const f = x.createLinearGradient(0,S.top,0,S.gy); f.addColorStop(0,'#8DB25E'); f.addColorStop(1,'#47743F'); x.fillStyle = f; x.fill(); x.restore();
+      [L.turf, x] = layer(); x.save(); face(x); const f = x.createLinearGradient(0,S.yF,0,H); f.addColorStop(0,'#A2C272'); f.addColorStop(1,'#4C7A42'); x.fillStyle = f; x.fill(); x.restore();
       [mask] = layer(); [tmp] = layer(); stamped = 0;
       // folhas, em fileiras do fundo para a frente
-      rows = []; const N = 17, sc = cl(S.u/150,.62,1.15);
-      const SH = [['#A9CB72','#7FA653','#96F456'],['#5F8F47','#3F6E3C','#8FC75A']];
+      rows = []; const N = 22, sc = cl(S.u/150,.62,1.15);
+      const SH = [['#B4D07E','#8CB060','#96F456'],['#5F8F47','#3F6E3C','#8FC75A']];
       for (let j=0;j<N;j++){
-        const v = j/(N-1), sets = [[],[],[]], n = Math.round(S.mw/mix(2.6,4.4,v)/ (S.wide?1:.8));
-        for (let i=0;i<n;i++){ const k = (i+R())/n, px = mix(S.x0+2,W+4,k), c = crest(px), room = cl((S.gy-c)/(S.u*.5)); const py = mix(c, S.gy+2, cl(v+(R()-.5)*.05)); const q = R(); sets[q<.47?0:q<.93?1:2].push({x:px,y:py,h:(mix(7,21,v)+R()*mix(5,13,v))*sc*mix(.55,1,room),l:(R()-.5)*.9,d:k*.42+R()*.26,p:R()*6.28}); }
-        rows.push({sets, w:mix(1.1,2.3,v)*sc, c:[0,1,2].map(i=>blend(SH[0][i],SH[1][i],v))});
+        const v = j/(N-1), y0 = rowY(v), sets = [[],[],[]], x0 = xl(y0), n = Math.round((W-x0)/mix(1.6,4.6,v)/(S.wide?1:.8));
+        for (let i=0;i<n;i++){ const k = (i+R())/n, px = mix(x0+1,W+4,k), py = rowY(cl(v+(R()-.5)*.04)), q = R(); sets[q<.47?0:q<.93?1:2].push({x:px,y:py,h:(mix(2,12,v)+R()*mix(1,6,v))*sc,l:(R()-.5)*.9,d:k*.42+R()*.26,p:R()*6.28}); }
+        rows.push({sets, w:mix(.8,2.4,v)*sc, c:[0,1,2].map(i=>blend(SH[0][i],SH[1][i],v))});
       }
-      rain = []; for (let i=0;i<(S.wide?150:80);i++) rain.push([R(),R(),.6+R()*.7]);
+      dust = []; for (let i=0;i<7;i++) dust.push([R(), .1+R()*.8, .6+R()*.8]);
     }
     function blend(a,b,k){ const h = s=>[1,3,5].map(i=>parseInt(s.substr(i,2),16)), A=h(a), B=h(b); return 'rgb('+A.map((v,i)=>Math.round(mix(v,B[i],k)))+')'; }
 
@@ -600,8 +594,8 @@ const gully = (rl,dx,f,c) => { const w = k => rl.w*(.15+k/7)*f; x.fillStyle = c;
       const n = Math.round(p*STAMPS), x = mask.getContext('2d');
       if (n < stamped){ x.clearRect(0,0,W,H); stamped = 0; }
       if (n > stamped){
-        const r = Math.max(S.u*.3, S.mw/PASS*.42);
-        for (let i=stamped;i<n;i++){ const [px,py] = aim(i/STAMPS), g = x.createRadialGradient(px,py,0,px,py,r); g.addColorStop(0,'rgba(0,0,0,.75)'); g.addColorStop(.55,'rgba(0,0,0,.45)'); g.addColorStop(1,'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(px-r,py-r,r*2,r*2); }
+        for (let i=stamped;i<n;i++){ const [px,py] = aim(i/STAMPS), r = Math.max(S.u*.25, (W-xl(py))/PASS*.62) * mix(.85,1.15,(py-S.yF)/(H-S.yF)), g = x.createRadialGradient(0,0,0,0,0,r);
+          g.addColorStop(0,'rgba(0,0,0,.75)'); g.addColorStop(.55,'rgba(0,0,0,.45)'); g.addColorStop(1,'rgba(0,0,0,0)'); x.save(); x.translate(px,py); x.scale(1,.5); x.fillStyle = g; x.fillRect(-r,-r,r*2,r*2); x.restore(); }
         stamped = n;
         const y = tmp.getContext('2d'); y.globalCompositeOperation='copy'; y.drawImage(mask,0,0,W,H); y.globalCompositeOperation='source-in'; y.drawImage(L.mulch,0,0,W,H); y.globalCompositeOperation='source-over';
       }
@@ -611,12 +605,19 @@ const gully = (rl,dx,f,c) => { const w = k => rl.w*(.15+k/7)*f; x.fillStyle = c;
 
     function backdrop(){
       [['rgba(154,176,106,.26)',.5,5.2,1,.05],['rgba(43,68,59,.13)',.64,3.4,2.4,.04]].forEach(([c,y,f,o,a])=>{
-        ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(0,S.gy); for (let i=0;i<=40;i++){ const k = i/40; ctx.lineTo(W*k, mix(S.gy-S.u*1.15, S.gy, y) + Math.sin(k*f+o)*S.u*.28 + Math.sin(k*13+o)*S.u*a); } ctx.lineTo(W,S.gy); ctx.fill(); });
+        ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(0,S.hz); for (let i=0;i<=40;i++){ const k = i/40; ctx.lineTo(W*k, mix(S.hz-S.u*1.15, S.hz, y) + Math.sin(k*f+o)*S.u*.28 + Math.sin(k*13+o)*S.u*a); } ctx.lineTo(W,S.hz); ctx.fill(); });
+      // árvores e cerca no fundo do lote
+      const s = S.man/100; ctx.fillStyle = 'rgba(43,68,59,.3)';
+      [[.86,1],[.93,1.3],[.72,.8]].forEach(([k,z])=>{ const tx = W*k; ctx.fillRect(tx-2*s*z, S.yF-30*s*z, 4*s*z, 30*s*z); ctx.beginPath(); ctx.arc(tx, S.yF-38*s*z, 16*s*z, 0, 6.283); ctx.arc(tx-10*s*z, S.yF-30*s*z, 11*s*z, 0, 6.283); ctx.arc(tx+11*s*z, S.yF-31*s*z, 12*s*z, 0, 6.283); ctx.fill(); });
     }
     function ground(){
-      const g = ctx.createLinearGradient(0,S.gy,0,H); g.addColorStop(0,'#C58A62'); g.addColorStop(1,'#A9683F'); ctx.fillStyle = g; ctx.fillRect(0,S.gy,W,H-S.gy+1);
-      ctx.fillStyle = 'rgba(92,42,22,.2)'; ctx.fillRect(0,S.gy,W,2);
-      const R = rng(5); for (let i=0;i<W/9;i++){ ctx.fillStyle = i%2?'rgba(92,42,22,.22)':'rgba(255,214,180,.25)'; ctx.fillRect(R()*W, S.gy+4+R()*(H-S.gy-6), 2+R()*9, 1.5); }
+      const veil = S.wide;
+      const g = ctx.createLinearGradient(0,S.hz,0,H); g.addColorStop(0,'#E4E6CC'); g.addColorStop(.5,'#DCC3A0'); g.addColorStop(1,'#C9946A'); ctx.fillStyle = g; ctx.fillRect(0,S.hz,W,H-S.hz+1);
+      if (S.wide){ const f = ctx.createLinearGradient(0,0,W*.45,0); f.addColorStop(0,'rgba(240,252,241,.85)'); f.addColorStop(.75,'rgba(240,252,241,.5)'); f.addColorStop(1,'rgba(240,252,241,0)'); ctx.fillStyle = f; ctx.fillRect(0,S.hz-S.u*1.7,W*.45,H-S.hz+S.u*.6); }
+      const R = rng(5); for (let i=0;i<W/9;i++){ const y = mix(S.hz+4,H-2,Math.pow(R(),.7)); ctx.fillStyle = i%2?'rgba(92,42,22,.16)':'rgba(255,224,190,.25)'; ctx.fillRect(R()*W, y, (2+R()*9)*(y-S.hz)/(H-S.hz), 1.5); }
+      // cerca
+      const s = S.man/100; ctx.strokeStyle = 'rgba(43,68,59,.35)'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(S.xF-6*s, S.yF-10*s); ctx.lineTo(W, S.yF-10*s); ctx.moveTo(S.xF-6*s, S.yF-5*s); ctx.lineTo(W, S.yF-5*s); ctx.stroke();
+      ctx.fillStyle = 'rgba(43,68,59,.45)'; for (let px = S.xF-6*s; px < W; px += 26*s) ctx.fillRect(px, S.yF-14*s, 2.2*s, 14*s);
     }
     function rr(x,y,w,h,r,c){ ctx.fillStyle = c; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x,y,w,h,r) : ctx.rect(x,y,w,h); ctx.fill(); }
 
@@ -683,35 +684,25 @@ const gully = (rl,dx,f,c) => { const w = k => rl.w*(.15+k/7)*f; x.fillStyle = c;
       }
     }
 
-    function storm(a){
+    function wind(a){ // poeira levantando da terra pelada
       if (a <= 0) return;
-      const x0 = S.wide ? W*.5 : 0; ctx.lineWidth = 1.3; ctx.strokeStyle = `rgba(52,92,100,${.42*a})`; ctx.beginPath();
-      for (const [x,y,v] of rain){ const yy = ((y + t*v*1.5)%1)*(S.gy+30) - 20, xx = mix(x0,W+40,x) - yy*.12, l = 11+v*13; ctx.moveTo(xx,yy); ctx.lineTo(xx-l*.14,yy+l); } ctx.stroke();
-    }
-    function mud(a){
-      if (a <= 0) return;
-      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-      const trace = r => { ctx.beginPath(); r.pts.forEach((p,k)=>k?ctx.lineTo(...p):ctx.moveTo(...p)); ctx.stroke(); };
-      rills.forEach((r,i)=>{ ctx.strokeStyle = `rgba(196,124,82,${.75*a})`; ctx.lineWidth = r.w*.8; trace(r);
-        ctx.strokeStyle = `rgba(238,190,150,${.8*a})`; ctx.lineWidth = r.w*.28; ctx.setLineDash([S.u*.2,S.u*.16]); ctx.lineDashOffset = -t*S.u*(.9+(i%3)*.2); trace(r); ctx.setLineDash([]);
-        const e = r.pts[14], k = (t*.5+i*.31)%1; ctx.fillStyle = `rgba(122,62,34,${.6*a})`; ctx.beginPath(); ctx.ellipse(e[0],S.gy+7,S.u*(.12+.2*a),S.u*.035,0,0,6.283); ctx.fill();
-        const q = r.pts[Math.floor(k*14)]; ctx.fillStyle = `rgba(110,52,28,${a})`; ctx.beginPath(); ctx.arc(q[0],q[1],S.u*.026,0,6.283); ctx.fill(); });
+      for (const [k,v,sp] of dust){ const y = rowY(v), x = mix(xl(y), W+60, (k + t*.12*sp)%1), z = mix(.5,1.4,v)*S.u*.18;
+        for (let i=0;i<5;i++){ ctx.fillStyle = `rgba(214,170,128,${.22*a})`; ctx.beginPath(); ctx.ellipse(x - i*z*.9, y - z*.35 - Math.sin(t*2+i)*z*.15, z*(1-i*.12), z*.42*(1-i*.12), 0, 0, 6.283); ctx.fill(); } }
     }
 
     function draw(){
       if (!W) return;
       const p = cl((t-3.7)/5.1), grow = cl((t-8.7)/5.7), spraying = t > 3.7 && t < 8.85;
-      const wet = cl(t/.6)*cl((3.9-t)/.7), wet2 = cl((t-14.8)/.7)*cl((END-.3-t)/.6);
+      const dry = cl(t/.6)*cl((3.9-t)/.7);
       ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
       backdrop(); ground();
       ctx.drawImage(L.soil,0,0,W,H);
-      mud(wet);
+      wind(dry);
       if (p > 0) cover(p);
       grass(grow);
       const back = cl((t-(END-FADE))/FADE); if (back > 0){ ctx.globalAlpha = back; ctx.drawImage(L.soil,0,0,W,H); ctx.globalAlpha = 1; }
       const from = truck(spraying), tg = spraying ? aim(p) : aim(p >= 1 ? mix(1,0,sm(back)) : 0), n = worker(from, tg, spraying);
       if (spraying) jet(n, tg);
-      storm(Math.max(wet, wet2));
       let ph = 0; while (ph < 3 && t >= CUTS[ph+1]) ph++;
       steps.forEach((b,i)=>{ b.firstElementChild.style.setProperty('--k', i<ph ? 1 : i>ph ? 0 : cl((t-CUTS[i])/(CUTS[i+1]-CUTS[i]))); if ((b.getAttribute('aria-current')==='step') !== (i===ph)) i===ph ? b.setAttribute('aria-current','step') : b.removeAttribute('aria-current'); });
     }

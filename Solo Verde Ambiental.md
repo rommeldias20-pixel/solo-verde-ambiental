@@ -8,13 +8,13 @@ Pedir orçamento no WhatsApp
 
 Mande foto, cidade e tamanho da área para receber sua proposta.
 
-A chuva leva a terra
+Terra pelada
 
-O jato cobre o barranco
+O jato cobre o terreno
 
 A grama nasce
 
-Chove, e a terra fica
+Gramado sem emendas
 
 ## Terra exposta não espera o fim da obra.
 

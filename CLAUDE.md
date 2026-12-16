@@ -8,7 +8,7 @@ Site institucional da Solo Verde Ambiental (hidrossemeadura, revegetação e con
 - GitHub Pages foi abandonado; não reativar.
 
 ## Estrutura
-- `index.html` — o site inteiro em um único arquivo, sem build. A hero é uma animação em canvas (função `hero()`: chuva, jato, grama crescendo), não usar vídeo no lugar (pesava 13 MB).
+- `index.html` — o site inteiro em um único arquivo, sem build. A hero é uma animação em canvas (função `hero()`: terreno plano de terra, jato, gramado crescendo), não usar vídeo no lugar (pesava 13 MB).
 - Tom dos textos: vendedor, direto, linguagem simples para quem não conhece hidrossemeadura. Foco no problema e no resultado do cliente, não na marca. Sem travessões e sem números, prazos, garantias ou depoimentos inventados.
 - `Solo Verde Ambiental.md` — conteúdo do site em texto.
 - `obras/` — fotos do portfólio (diário de obra de Iapu e Igarapé).
