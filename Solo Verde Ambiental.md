@@ -1,12 +1,12 @@
-Hidrossemeadura em Minas Gerais
+A alternativa à grama em placa
 
-# Pare de perder terreno a cada chuva.
+# Grama no terreno todo, sem pagar placa por placa.
 
-Lançamos um jato de sementes, adubo e fibra sobre a terra exposta. A mistura gruda no barranco, protege o solo desde a aplicação e vira grama.
+Um jato espalha sementes, adubo e fibra sobre a terra e a grama nasce ali mesmo. Sem emendas e com bem menos mão de obra, do lote à área grande.
 
 Pedir orçamento no WhatsApp
 
-Mande uma foto da área e a cidade. É o que basta para começar.
+Mande foto, cidade e tamanho da área para receber sua proposta.
 
 A chuva leva a terra
 
